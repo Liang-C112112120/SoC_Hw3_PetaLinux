@@ -120,9 +120,9 @@ petalinux-config --get-hw-description=/workspace
 跳出 menuconfig 時，確認 AUTO Settings 無誤後直接 Exit -> Save (Yes)
 
 ### 2.5 設定 Ethernet PHY (Marvell 88E1518) Device Tree 與編譯 DTB
-在 system-user.dtsi 中補齊 mdio 與 Marvell 88E1518 節點（若容器內無 nano 或 vi，可用 cat << 'EOF' 寫入）：
+在 system-user.dtsi 中補齊 mdio 與 Marvell 88E1518 節點：  
+到 MobaXterm 的 SFTP 視窗，資料夾路徑 /petalinux_work/ego_xz7_petalinux/project-spec/meta-user/recipes-bsp/device-tree/files/system-user.dtsi  
 ```
-cat << 'EOF' > /workspace/ego_xz7_petalinux/project-spec/meta-user/recipes-bsp/device-tree/files/system-user.dtsi
 /include/ "system-conf.dtsi"
 / {
 };
@@ -143,7 +143,6 @@ cat << 'EOF' > /workspace/ego_xz7_petalinux/project-spec/meta-user/recipes-bsp/d
         };
     };
 };
-EOF
 ```
 接著編譯 Device Tree：  
 ```petalinux-build -c device-tree```
