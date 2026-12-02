@@ -8,8 +8,9 @@ Demo影片：https://drive.google.com/file/d/1cXWoMSiuZfFyhBrbIf7ZA_nGF_4qaOvH/v
 第一次編譯開機檔的時候會比較耗效能，這台伺服器的規格大約十分鐘內可完成。  
 Intel Core i5-6500、DDR4 16GB RAM、120GB SATA SSD  
 
-安裝 MobaXterm 透過 SSH 與 SFTP 連入伺服器，但接下來的所有安裝指令不是打在這，可用 htop 看效能狀況。  
-左側是 SFTP 檔案管理介面，可直觀的建立目錄，不需要用 mkdir。
+安裝 MobaXterm 透過 SSH 與 SFTP 連入伺服器，可用 htop 看效能狀況。  
+左側是 SFTP 檔案管理介面，可直觀的建立目錄，不需要用 mkdir。  
+PetaLinux 的操作都在 Portainer 的 Ubuntu 18.04 容器 Console 執行。
 
 ## 階段一：Vivado 2018.3 硬體設計與設定要點
 ### 1. ZYNQ IP Core 基本設定：
@@ -166,10 +167,10 @@ SD 卡開機部署：
 # EGO-XZ7 PetaLinux 實機測試與部署 SOP
 ## 階段一：部署開機檔案至 SD 卡
 格式化 SD 卡：  
-將 SD 卡格式化為 FAT32 檔案系統（建議配備 MBR 分割區）。
+將 SD 卡格式化為 FAT32 檔案系統。
 
 複製開機必要檔案：  
-將打包產出的 BOOT.BIN 與 image.ub 直接複製至 SD 卡根目錄（請勿建立任何子資料夾）。  
+將打包產出的 BOOT.BIN 與 image.ub 直接複製至 SD 卡根目錄（不要建立任何子資料夾）。  
 確保 SD 卡容量與讀寫能力正常，寫入完成後安全移除 SD 卡。
 
 ## 階段二：開發板硬體指撥開關與接線
@@ -177,12 +178,12 @@ SD 卡插拔：
 將格式化好的 SD 卡插入 EGO-XZ7 板卡上的 MicroSD 卡槽。
 
 Boot Mode（開機模式）跳線/指撥設定：  
-調整板上的 Boot 選擇 Switch，將開機來源設定為 SD Card Boot（請參照 EGO-XZ7 板卡手冊對應的指撥引腳狀態）。
+調整板上的 Boot 選擇 Switch，將開機來源設定為 SD Card Boot（SW8 3 ~ 4 往上撥）。
 
 周邊連接：  
 UART 串口：使用 Micro-USB 線連接 EGO-XZ7 的 USB-UART 埠至 PC。
 
-電源供給：連接板卡電源線並確認開關暫時處於 OFF 狀態。
+電源供給：確認開關處於 OFF 再連接板卡電源線。
 
 ## 階段三：終端機連線與開機測試
 開啟 MobaXterm / Serial Terminal：選擇 Serial 連線。
